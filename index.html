@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNTHIAGO — Synthwave & Italo Disco</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff00d4;--cyan:#00eaff;--purple:#7c36ff;--bg:#070714}
+*{box-sizing:border-box}html,body{background:var(--bg);color:#fff;font-family:'Rajdhani',sans-serif}body{overflow:hidden}
+.fixed-scene{position:fixed;inset:0;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 50% 42%,#32104d 0%,#10091f 45%,#070714 80%)
+}.stars{position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#ff71ed 1px,transparent 1px),radial-gradient(#6df7ff 1px,transparent 1px);background-size:130px 130px,190px 190px,240px 240px;background-position:10px 20px,70px 40px,120px 90px;opacity:.35}
+.sun{position:absolute;width:min(45vw,520px);aspect-ratio:1;border-radius:50%;top:8%;left:50%;transform:translateX(-50%);background:linear-gradient(to bottom,#ffe56b 0%,#ff9c35 25%,#ff3a9e 55%,#ff00c8 100%);box-shadow:0 0 40px #ff00c8,0 0 100px #7c36ff,0 0 180px rgba(255,0,200,.2);-webkit-mask-image:linear-gradient(to bottom,black 0%,black 52%,transparent 52%,transparent 55%,black 55%,black 62%,transparent 62%,transparent 66%,black 66%,black 73%,transparent 73%,transparent 78%,black 78%);mask-image:linear-gradient(to bottom,black 0%,black 52%,transparent 52%,transparent 55%,black 55%,black 62%,transparent 62%,transparent 66%,black 66%,black 73%,transparent 73%,transparent 78%,black 78%) }
+.horizon{position:absolute;top:45%;width:100%;height:3px;background:var(--pink);box-shadow:0 0 15px var(--pink),0 0 45px var(--pink)}
+.grid-floor{position:absolute;left:-50%;width:200%;bottom:-30%;height:70%;background-image:linear-gradient(rgba(255,0,212,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,212,.8) 1px,transparent 1px);background-size:100% 55px,80px 100%;transform:perspective(300px) rotateX(58deg);transform-origin:top center;box-shadow:0 -10px 70px rgba(255,0,212,.1)}
+.mountains{position:absolute;bottom:48%;width:100%;height:20%;opacity:.8;background:linear-gradient(135deg,transparent 49.5%,#00eaff 50%,transparent 50.5%) 0 0/160px 100%,linear-gradient(225deg,transparent 49.5%,#7c36ff 50%,transparent 50.5%) 0 0/160px 100%}
+.dark-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,20,.88) 0%,rgba(7,7,20,.45) 60%,rgba(7,7,20,.15) 100%)}
+.reveal{position:relative;z-index:2}.reveal .slides{text-align:left}.reveal .slides section{height:100%;min-height:100vh;padding:10% 12%;display:flex!important;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--cyan);font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.4em;margin-bottom:25px}h1,h2{font-family:Orbitron,sans-serif!important;text-transform:uppercase;font-weight:800!important;margin:0!important}h1{font-size:clamp(45px,8vw,115px)!important;line-height:.95!important;color:#fff;text-shadow:0 0 10px rgba(255,0,212,.9),0 0 40px rgba(255,0,212,.4)}h2{font-size:clamp(34px,6vw,76px)!important;line-height:1!important;color:var(--cyan);text-shadow:0 0 25px rgba(0,234,255,.4)}.pink{color:var(--pink);text-shadow:0 0 20px rgba(255,0,212,.6)}
+.description{max-width:650px;font-size:clamp(17px,2vw,23px);line-height:1.6;color:#d4d1e9;margin-top:30px!important}.line{width:110px;height:4px;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 20px var(--pink);margin-top:30px}.tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.tags span{border:1px solid var(--pink);color:#fff;padding:8px 15px;font-size:12px;letter-spacing:.12em;box-shadow:0 0 10px rgba(255,0,212,.15);background:rgba(10,5,20,.4)}
+.site-footer{position:fixed;z-index:10;left:30px;right:30px;bottom:22px;display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.2em}.scroll-indicator{position:fixed;z-index:10;left:50%;bottom:55px;transform:translateX(-50%);color:var(--cyan);font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.2em;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.reveal .progress{height:3px;color:var(--pink)}.reveal .controls{color:var(--pink)}
+@media(max-width:700px){.sun{width:75vw;top:12%}.reveal .slides section{padding:8%}.description{font-size:17px}.site-footer{left:15px;right:15px;font-size:8px}}
+
+/* Photo gallery */
+.gallery-slide { padding-top: 7% !important; padding-bottom: 8% !important; }
+.gallery-title { margin-bottom: 22px !important; }
+.gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; width:100%; max-width:1100px; margin-top:28px; }
+.gallery-card { position:relative; overflow:hidden; aspect-ratio:1 / 1; min-height:0; border:1px solid rgba(255,0,212,.55); border-radius:12px; background:#130d24; box-shadow:0 0 22px rgba(255,0,212,.13); transition:transform .35s ease,box-shadow .35s ease; display:block; }
+.gallery-card:hover { transform:translateY(-7px); box-shadow:0 0 30px rgba(255,0,212,.35); }
+.gallery-card img { width:100%; height:100%; min-height:0; object-fit:cover; display:block; filter:saturate(1.25) contrast(1.05); transition:transform .5s ease; }
+.gallery-card:hover img { transform:scale(1.06); }
+.gallery-card::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(5,5,16,.95),transparent 65%); pointer-events:none; }
+.gallery-caption { position:absolute; z-index:1; bottom:16px; left:18px; right:12px; font-family:Orbitron,sans-serif; letter-spacing:.12em; font-size:clamp(12px,1.3vw,16px); text-transform:uppercase; text-shadow:0 0 12px var(--pink); }
+.gallery-caption small { display:block; margin-top:6px; font-family:Rajdhani,sans-serif; font-size:12px; letter-spacing:.15em; color:var(--cyan); }
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Gallery tiles are square (1:1); self-contained retro artwork, CSS-generated */
+.gallery-card.art { isolation:isolate; background:#09091a; }
+.art-sun { position:absolute; width:47%; aspect-ratio:1; border-radius:50%; left:27%; top:10%; background:linear-gradient(#ffe66b,#ff8b33 42%,#ff00ce); box-shadow:0 0 34px #ff00cc; z-index:-1; }
+.art-grid { position:absolute; left:-25%; width:150%; height:60%; bottom:-5%; background:linear-gradient(#ff24d5 1px,transparent 1px),linear-gradient(90deg,#ff24d5 1px,transparent 1px); background-size:100% 25px,40px 100%; transform:perspective(160px) rotateX(55deg); transform-origin:top; }
+.art-mountains { position:absolute; left:0; right:0; top:43%; height:25%; background:linear-gradient(140deg,transparent 48%,#20eaff 49%,transparent 51%) 0 0/100px 100%,linear-gradient(220deg,transparent 48%,#a52cff 49%,transparent 51%) 0 0/120px 100%; }
+.coast { background:linear-gradient(180deg,#110d2d,#f04b92 42%,#ffad55 48%,#21134a 49%,#09091a 100%) !important; }
+.coast-sun { position:absolute; top:12%; left:38%; width:26%; aspect-ratio:1; border-radius:50%; background:#ffcf66; box-shadow:0 0 40px #ff9b52; }
+.coast-water { position:absolute; left:0; right:0; top:52%; height:35%; background:repeating-linear-gradient(180deg,transparent 0 8px,rgba(255,110,205,.6) 9px 11px,transparent 12px 20px); transform:perspective(180px) rotateX(18deg); }
+.coast-palms { position:absolute; top:7%; left:8%; font-size:3.8rem; color:#08091a; text-shadow:0 0 3px #ff00d4; transform:rotate(-12deg); opacity:.9; }
+.city { background:linear-gradient(180deg,#070817,#24104a 55%,#ff1bbd 100%) !important; }
+.city-skyline { position:absolute; bottom:22%; left:5%; right:5%; height:48%; background:linear-gradient(90deg,#070817 0 9%,#14102c 9% 16%,#070817 16% 22%,#1a1237 22% 33%,#070817 33% 39%,#221044 39% 48%,#070817 48% 55%,#19102e 55% 67%,#070817 67% 74%,#241041 74% 83%,#070817 83%); clip-path:polygon(0 100%,0 30%,8% 30%,8% 0,15% 0,15% 40%,24% 40%,24% 16%,32% 16%,32% 50%,40% 50%,40% 8%,48% 8%,48% 45%,57% 45%,57% 22%,64% 22%,64% 0,71% 0,71% 40%,80% 40%,80% 12%,88% 12%,88% 55%,95% 55%,95% 25%,100% 25%,100% 100%); }
+.city-glow { position:absolute; bottom:0; left:0; right:0; height:25%; background:linear-gradient(0deg,#ff20c9,transparent); filter:blur(12px); }
+.cassette { background:linear-gradient(135deg,#130a2d,#45166a 55%,#08091a) !important; }
+.cassette-body { position:absolute; width:70%; height:55%; left:15%; top:18%; border-radius:14px; border:3px solid #ff52df; background:linear-gradient(135deg,#39264f,#17142a); transform:rotate(-8deg); box-shadow:0 0 24px #ff00ce; }
+.cassette-label { position:absolute; left:8%; right:8%; top:9%; height:30%; background:linear-gradient(90deg,#ff45c8,#ffb451); color:#21102c; font-family:Orbitron; font-size:clamp(8px,1.2vw,13px); font-weight:800; text-align:center; padding:5px; letter-spacing:.1em; }
+.tape-reels { position:absolute; left:18%; right:18%; top:48%; display:flex; justify-content:space-between; }
+.tape-reels i { width:32px; aspect-ratio:1; border:5px dotted #f6d5ff; border-radius:50%; background:#110d22; box-shadow:0 0 8px #42f5ff; }
+.tape-strip { position:absolute; bottom:8%; left:15%; right:15%; height:8%; background:#0a0818; border:1px solid #ff4ed4; }
+.disco { background:radial-gradient(circle at 50% 35%,#fef1ff,#fa20d2 5%,#6528bd 35%,#120d27 75%,#060714) !important; }
+.disco-ball { position:absolute; top:12%; left:38%; width:24%; aspect-ratio:1; border-radius:50%; background:repeating-linear-gradient(45deg,#c9fbff 0 5px,#7a39c5 6px 11px); box-shadow:0 0 30px #f5f,0 0 70px #a5f; color:white; text-align:center; font-size:2rem; }
+.disco-beams { position:absolute; inset:0; background:conic-gradient(from 20deg at 50% 25%,transparent 0 7deg,rgba(255,0,212,.28) 8deg 13deg,transparent 14deg 35deg,rgba(0,234,255,.2) 36deg 40deg,transparent 41deg 360deg); }
+.highway { background:linear-gradient(180deg,#070819,#24105b 48%,#ff32c8 65%,#08091a 100%) !important; }
+.highway-sun { position:absolute; top:13%; left:34%; width:32%; aspect-ratio:1; border-radius:50%; background:linear-gradient(#ffdc68,#ff34cb); box-shadow:0 0 35px #ff28d0; }
+.road { position:absolute; bottom:-8%; left:25%; right:25%; height:60%; background:linear-gradient(90deg,#080817,#201341,#080817); clip-path:polygon(45% 0,55% 0,100% 100%,0 100%); border-top:2px solid #ff5bdd; }
+.road::after { content:''; position:absolute; top:0; left:49%; width:2%; height:100%; background:repeating-linear-gradient(180deg,#fff 0 12px,transparent 12px 28px); }
+.gallery-card.art:hover { filter:brightness(1.12); }
+@media(max-width:520px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coast-palms{font-size:2.4rem}}
+
+
+.arcade { background:linear-gradient(180deg,#09091a,#28104d 65%,#ff27c9) !important; }
+.arcade-cabinet { position:absolute; left:25%; top:13%; width:50%; height:72%; border:4px solid #00eaff; border-radius:12px 12px 4px 4px; background:linear-gradient(#211044,#09091a); box-shadow:0 0 22px #00eaff; }
+.arcade-screen { position:absolute; top:12%; left:10%; right:10%; height:42%; border:2px solid #ff33d1; background:radial-gradient(circle,#ffde70,#ff2ac9 45%,#14102d); box-shadow:0 0 12px #ff33d1; }
+.arcade-buttons { position:absolute; top:62%; left:15%; right:15%; height:14%; border-radius:50%; background:radial-gradient(circle at 25% 50%,#ff39d2 0 10%,transparent 11%),radial-gradient(circle at 55% 50%,#00eaff 0 10%,transparent 11%),radial-gradient(circle at 80% 50%,#ffe36b 0 10%,transparent 11%); }
+.laser { background:linear-gradient(180deg,#060714,#17103c 55%,#09091a) !important; }
+.laser-lines { position:absolute; inset:0; background:repeating-linear-gradient(115deg,transparent 0 24px,rgba(0,234,255,.65) 25px 27px,transparent 28px 55px),repeating-linear-gradient(65deg,transparent 0 35px,rgba(255,0,212,.55) 36px 38px,transparent 39px 70px); opacity:.8; }
+.laser-orb { position:absolute; top:25%; left:34%; width:32%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#00eaff 20%,#7c36ff 65%,transparent 70%); box-shadow:0 0 35px #00eaff,0 0 75px #ff00d4; }
+
+</style>
+</head>
+<body>
+<div class="fixed-scene" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="mountains"></div><div class="horizon"></div><div class="grid-floor"></div><div class="dark-overlay"></div></div>
+<div class="reveal"><div class="slides"><section>
+<section><div class="eyebrow">Welcome to the night</div><h1>SYNTHI<span class="pink">AGO</span></h1><div class="line"></div><p class="description">A journey through Synthwave, Italo Disco and the sounds of another future.</p><div class="tags"><span>SYNTHWAVE</span><span>ITALO DISCO</span><span>80s FOREVER</span></div></section>
+<section><div class="eyebrow">Beyond the ordinary</div><h2>Lost in<br>the neon.</h2><div class="line"></div><p class="description">Somewhere between midnight and sunrise. Analog dreams, endless highways, glowing skylines and melodies that never fade.<br><br>This is a place for those who feel the magic of electronic music.</p></section>
+<section><div class="eyebrow">Made for the night</div><h2 class="pink">Italo Disco.</h2><div class="line"></div><p class="description">Romantic melodies.<br>Pulsating basslines.<br>Machines with a soul.<br><br>From the golden era of European disco to modern underground sounds.</p></section>
+<section><div class="eyebrow">Future nostalgia</div><h2>Synthwave<br>dreams.</h2><div class="line"></div><p class="description">Neon lights. Chrome reflections. Analog synthesizers. The future we imagined in 1985.<br><br>Still alive. Still dreaming.</p></section>
+<section><div class="eyebrow">Tune into the frequency</div><h2 class="pink">Feel the<br>frequency.</h2><div class="line"></div><p class="description">Turn up the volume. Forget the world outside. Let the music take you somewhere else.</p><div class="tags"><span>DREAM IN STEREO</span><span>DRIVE INTO THE NIGHT</span><span>STAY RETRO</span></div></section>
+<section><div class="eyebrow">Endless nights</div><h1>NEVER<br><span class="pink">STOP</span><br>THE MUSIC.</h1><div class="line"></div><p class="description">SYNTHIAGO.DE<br>Midnight Frequencies.</p></section>
+<section class="gallery-slide">
+  <div class="eyebrow">Visual memories</div><h2 class="gallery-title">Neon <span class="pink">Nights.</span></h2>
+  <p class="description">A little visual trip through the sound and style of the 80s.</p>
+  <div class="gallery-grid">
+    <div class="gallery-card art sunset"><div class="art-sun"></div><div class="art-grid"></div><div class="art-mountains"></div><div class="gallery-caption">Midnight drive<small>Neon horizons</small></div></div>
+    <div class="gallery-card art coast"><div class="coast-sun"></div><div class="coast-water"></div><div class="coast-palms">♣ ♣</div><div class="gallery-caption">Golden coast<small>Endless summer</small></div></div>
+    <div class="gallery-card art city"><div class="city-skyline"></div><div class="city-glow"></div><div class="gallery-caption">Electric city<small>After dark</small></div></div>
+    <div class="gallery-card art cassette"><div class="cassette-body"><div class="cassette-label">SYNTHIAGO<br>1985</div><div class="tape-reels"><i></i><i></i></div><div class="tape-strip"></div></div><div class="gallery-caption">Tape culture<small>Analog forever</small></div></div>
+  </div>
+</section>
+<section class="gallery-slide">
+  <div class="eyebrow">One more trip</div><h2>Stay <span class="pink">retro.</span></h2><div class="line"></div>
+  <div class="gallery-grid">
+    <div class="gallery-card art disco"><div class="disco-ball">✦</div><div class="disco-beams"></div><div class="gallery-caption">Dance all night<small>Italo disco spirit</small></div></div>
+    <div class="gallery-card art highway"><div class="highway-sun"></div><div class="road"></div><div class="gallery-caption">Dreamscape<small>80s forever</small></div></div>
+    <div class="gallery-card art arcade"><div class="arcade-cabinet"><div class="arcade-screen"></div><div class="arcade-buttons"></div></div><div class="gallery-caption">Pixel nights<small>Arcade fever</small></div></div>
+    <div class="gallery-card art laser"><div class="laser-orb"></div><div class="laser-lines"></div><div class="gallery-caption">Laser world<small>Future nostalgia</small></div></div>
+  </div>
+</section></section></section></div></div>
+<div class="scroll-indicator" id="scrollHint">↓ SCROLL TO EXPLORE ↓</div><footer class="site-footer"><span>SYNTHIAGO.DE</span><span>80s • SYNTH • DISCO</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+Reveal.initialize({hash:true,controls:true,progress:true,center:false,transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',navigationMode:'linear',keyboard:true,touch:true,wheel:true,overview:false,slideNumber:false});
+Reveal.on('slidechanged',function(event){document.getElementById('scrollHint').style.display=event.indexv===0?'block':'none';});
+</script>
+</body>
+</html>
