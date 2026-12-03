@@ -35,12 +35,39 @@
 .laser{background:linear-gradient(180deg,#060714,#17103c 55%,#09091a)!important}.laser-lines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 24px,rgba(0,234,255,.65) 25px 27px,transparent 28px 55px),repeating-linear-gradient(65deg,transparent 0 35px,rgba(255,0,212,.55) 36px 38px,transparent 39px 70px);opacity:.8}.laser-orb{position:absolute;top:25%;left:34%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#00eaff 20%,#7c36ff 65%,transparent 70%);box-shadow:0 0 35px #00eaff,0 0 75px #ff00d4}
 .imprint-slide{padding-top:8%!important;padding-bottom:9%!important}.imprint-content{max-width:850px;width:100%;margin-top:24px;padding:26px 30px;border:1px solid rgba(0,234,255,.45);background:rgba(7,7,20,.72);box-shadow:0 0 24px rgba(0,234,255,.12);font-size:clamp(16px,1.6vw,20px);line-height:1.45;color:#e6e3f2}.imprint-content h3{font-family:Orbitron,sans-serif;color:var(--pink);font-size:clamp(18px,2vw,25px);margin:0 0 12px}.imprint-content p{margin:8px 0}.imprint-warning{color:var(--cyan);font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px!important}.imprint-note{font-size:14px;color:#aaa5c2;margin-top:18px!important}
 @media(max-width:520px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coast-palms{font-size:2.4rem}.imprint-content{padding:18px}.imprint-warning{font-size:10px}}
+
+/* LIVE dates */
+.live-slide{padding-top:8%!important;padding-bottom:9%!important}
+.live-intro{margin-top:20px!important}
+.gig-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:1000px;margin-top:30px}
+.gig-card{display:flex;align-items:center;gap:18px;padding:18px 20px;border:1px solid rgba(255,0,212,.55);border-radius:10px;background:rgba(7,7,20,.78);box-shadow:0 0 22px rgba(255,0,212,.12);min-width:0}
+.gig-date{flex:0 0 76px;text-align:center;border-right:1px solid rgba(0,234,255,.5);padding-right:16px;font-family:Orbitron,sans-serif}
+.gig-day{display:block;color:var(--cyan);font-size:30px;line-height:1.05}
+.gig-month{display:block;color:var(--pink);font-size:12px;letter-spacing:.18em;margin-top:5px}
+.gig-info{min-width:0}
+.gig-venue{font-family:Orbitron,sans-serif;font-size:clamp(13px,1.4vw,17px);color:#fff;letter-spacing:.04em}
+.gig-place{color:#c9c4df;font-size:17px;margin-top:5px}
+.gig-time{color:var(--cyan);font-size:14px;margin-top:5px;letter-spacing:.08em}
+.gig-link{display:inline-block;margin-top:8px;color:var(--pink);font-size:14px;text-decoration:none;border-bottom:1px solid rgba(255,0,212,.5)}
+.gig-empty{grid-column:1/-1;padding:26px;border:1px dashed rgba(0,234,255,.45);background:rgba(7,7,20,.65);color:#d4d1e9;font-size:20px;text-align:center}
+@media(max-width:700px){.gig-list{grid-template-columns:1fr;gap:12px}.gig-card{padding:15px}.gig-day{font-size:26px}}
+
 </style>
 </head>
 <body>
 <div class="fixed-scene" aria-hidden="true"><div class="stars"></div><div class="sun"></div><div class="mountains"></div><div class="horizon"></div><div class="grid-floor"></div><div class="dark-overlay"></div></div>
 <div class="reveal"><div class="slides"><section>
 <section><div class="eyebrow">Welcome to the night</div><h1><span class="italian-wordmark">SYNTHIAGO</span></h1><div class="line"></div><p class="description">A journey through Synthwave, Italo Disco and the sounds of another future.</p><div class="tags"><span>SYNTHWAVE</span><span>ITALO DISCO</span><span>80s FOREVER</span></div><p class="description" style="margin-top:22px!important;color:var(--cyan);font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.12em;border:1px solid rgba(0,234,255,.45);padding:10px 14px;background:rgba(7,7,20,.55);display:inline-block;max-width:520px">DEMO-SEITE · KEIN ECHTER AUFTRITT · NUR ZU TESTZWECKEN</p></section>
+
+<section class="live-slide">
+  <div class="eyebrow">On stage · Live dates</div>
+  <h2 class="pink">LIVE.</h2>
+  <div class="line"></div>
+  <p class="description live-intro">Die nächsten Nächte mit Synthiago. Wir freuen uns auf euch!</p>
+  <div class="gig-list" id="gigList" aria-live="polite">
+    <div class="gig-empty">Termine werden geladen …</div>
+  </div>
+</section>
 <section><div class="eyebrow">Beyond the ordinary</div><h2>Lost in<br>the neon.</h2><div class="line"></div><p class="description">Somewhere between midnight and sunrise. Analog dreams, endless highways, glowing skylines and melodies that never fade.<br><br>This is a place for those who feel the magic of electronic music.</p></section>
 <section><div class="eyebrow">Made for the night</div><h2 class="pink">Italo Disco.</h2><div class="line"></div><p class="description">Romantic melodies.<br>Pulsating basslines.<br>Machines with a soul.<br><br>From the golden era of European disco to modern underground sounds.</p></section>
 <section><div class="eyebrow">Future nostalgia</div><h2>Synthwave<br>dreams.</h2><div class="line"></div><p class="description">Neon lights. Chrome reflections. Analog synthesizers. The future we imagined in 1985.<br><br>Still alive. Still dreaming.</p></section>
@@ -87,6 +114,70 @@
 <script>
 Reveal.initialize({hash:true,controls:true,progress:true,center:false,transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',navigationMode:'linear',keyboard:true,touch:true,wheel:true,overview:false,slideNumber:false});
 Reveal.on('slidechanged',function(event){document.getElementById('scrollHint').style.display=event.indexv===0?'block':'none';});
+
+fetch('./gigs.json')
+  .then(response => {
+    if (!response.ok) throw new Error('Termine konnten nicht geladen werden');
+    return response.json();
+  })
+  .then(gigs => {
+    const list = document.getElementById('gigList');
+    if (!Array.isArray(gigs)) throw new Error('Ungültiges Terminformat');
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    const upcoming = gigs
+      .filter(g => g && /^\d{4}-\d{2}-\d{2}$/.test(g.date) && new Date(g.date + 'T00:00:00') >= today)
+      .sort((a,b) => a.date.localeCompare(b.date));
+    if (!upcoming.length) {
+      list.innerHTML = '<div class="gig-empty">Aktuell sind keine Live-Termine angekündigt.<br><span style="color:var(--cyan);font-size:15px">Schaut bald wieder vorbei!</span></div>';
+      return;
+    }
+    list.replaceChildren();
+    upcoming.forEach(g => {
+      const d = new Date(g.date + 'T12:00:00');
+      const card = document.createElement('article');
+      card.className = 'gig-card';
+      const date = document.createElement('div');
+      date.className = 'gig-date';
+      const day = document.createElement('span');
+      day.className = 'gig-day';
+      day.textContent = d.toLocaleDateString('de-DE',{day:'2-digit'});
+      const month = document.createElement('span');
+      month.className = 'gig-month';
+      month.textContent = d.toLocaleDateString('de-DE',{month:'short'}).replace('.','').toUpperCase();
+      date.append(day,month);
+      const info = document.createElement('div');
+      info.className = 'gig-info';
+      const venue = document.createElement('div');
+      venue.className = 'gig-venue';
+      venue.textContent = g.venue || 'Live mit Synthiago';
+      const place = document.createElement('div');
+      place.className = 'gig-place';
+      place.textContent = [g.city, g.note].filter(Boolean).join(' · ');
+      info.append(venue,place);
+      if (g.time) {
+        const time = document.createElement('div');
+        time.className = 'gig-time';
+        time.textContent = g.time;
+        info.append(time);
+      }
+      if (typeof g.url === 'string' && /^https?:\/\//i.test(g.url)) {
+        const link = document.createElement('a');
+        link.className = 'gig-link';
+        link.href = g.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Weitere Infos';
+        info.append(link);
+      }
+      card.append(date,info);
+      list.append(card);
+    });
+  })
+  .catch(() => {
+    document.getElementById('gigList').innerHTML = '<div class="gig-empty">Live-Termine sind gerade nicht verfügbar.</div>';
+  });
+
 </script>
 </body>
 </html>
